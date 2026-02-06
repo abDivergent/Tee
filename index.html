@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case File #0214</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Opening Scene -->
+    <div id="scene-opening" class="scene active">
+        <div class="film-grain"></div>
+        <div class="content-wrapper">
+            <div class="case-file-stamp">CASE FILE #0214</div>
+            <h1 class="title typewriter">The Valentine Mystery</h1>
+            <p class="narration">
+                It was a Dark and Stormy February evening. A case landed on your desk—the most important one yet.
+                The question that would change everything...
+            </p>
+            <button class="btn-primary" onclick="startInvestigation()">Begin Investigation</button>
+        </div>
+        <div class="progress-indicator">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+
+    <!-- Choice 1: The First Clue -->
+    <div id="scene-choice1" class="scene">
+        <div class="film-grain"></div>
+        <div class="content-wrapper">
+            <h2 class="scene-title">The First Clue</h2>
+            <p class="narration">
+                The investigation begins. Old photographs scattered across the desk, each one a memory.
+                Where to look first?
+            </p>
+            <div class="choices">
+                <button class="btn-choice" onclick="makeChoice(1, 'A')">
+                    <span class="choice-label">Evidence A</span>
+                    <span class="choice-desc">Follow the trail from Golden hour Grill</span>
+                </button>
+                <button class="btn-choice" onclick="makeChoice(1, 'B')">
+                    <span class="choice-label">Evidence B</span>
+                    <span class="choice-desc">Investigate Speckled Eggs incident</span>
+                </button>
+            </div>
+        </div>
+        <div class="progress-indicator">
+            <span class="dot complete"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+
+    <!-- Choice 2: Gathering Evidence -->
+    <div id="scene-choice2" class="scene">
+        <div class="film-grain"></div>
+        <div class="content-wrapper">
+            <h2 class="scene-title">Gathering Evidence</h2>
+            <p class="narration" id="choice2-narration">
+                There are two leads. The evidence needs to be critically <br>examined
+            </p>
+            <div class="choices">
+
+                <div class="choice-with-evidence">
+                    <button class="btn-evidence" onclick="openCollage('A')" title="View Evidence Photos">
+                        <span class="choice-label">Examine</span>
+                    </button>
+                    <button class="btn-choice" onclick="makeChoice(2, 'A')">
+                        <span class="choice-label">Lead A</span>
+                        <span class="choice-desc">A collection of moments</span>
+                    </button>
+
+                </div>
+                <div class="choice-with-evidence">
+                    <button class="btn-evidence" onclick="openCollage('B')" title="View Evidence Photos">
+                        <span class="choice-label">Examine</span>
+                    </button>
+                    <button class="btn-choice" onclick="makeChoice(2, 'B')">
+                        <span class="choice-label">Lead B</span>
+                        <span class="choice-desc">The clues before the incident</span>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+        <div class="progress-indicator">
+            <span class="dot complete"></span>
+            <span class="dot complete"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+
+    <!-- Choice 3: The Revelation -->
+    <div id="scene-choice3" class="scene">
+        <div class="film-grain"></div>
+        <div class="content-wrapper">
+            <h2 class="scene-title">The Revelation</h2>
+            <p class="narration">
+                The pieces are coming together. Every laugh, every late night call, and all kisses that felt like heaven.
+                The evidence is overwhelming, there can only be one conclusion...
+            </p>
+            <div class="choices">
+                <button class="btn-choice" onclick="makeChoice(3, 'A')">
+                    <span class="choice-label">Final Clue</span>
+                    <span class="choice-desc">All evidence points to the number 14</span>
+                </button>
+                <button class="btn-choice" onclick="makeChoice(3, 'B')">
+                    <span class="choice-label">Case Closed</span>
+                    <span class="choice-desc">There's one more question to be answered</span>
+                </button>
+            </div>
+        </div>
+        <div class="progress-indicator">
+            <span class="dot complete"></span>
+            <span class="dot complete"></span>
+            <span class="dot complete"></span>
+            <span class="dot active"></span>
+        </div>
+    </div>
+
+    <!-- Final Scene: The Question -->
+    <div id="scene-final" class="scene">
+        <div class="film-grain"></div>
+        <div class="content-wrapper final-scene">
+            <div class="hearts-animation">
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+            </div>
+            <h2 class="scene-title">Case Solved</h2>
+            <p class="narration">
+                Every clue led here. Every moment that felt too late, too early, and too unreal... They all converge to this one moment, this one question.
+            </p>
+            <h1 class="final-question">Will you be my Valentine?</h1>
+            <div class="choices final-choices">
+                <button class="btn-choice btn-yes" onclick="answerYes()">
+                    <span class="choice-label">Yes, Detective ♥</span>
+                </button>
+                <button class="btn-maybe">
+                    <span class="choice-label" class="choice-label">I need more evidence...</span>
+                </button>
+            </div>
+        </div>
+        <div class="progress-indicator">
+            <span class="dot complete"></span>
+            <span class="dot complete"></span>
+            <span class="dot complete"></span>
+            <span class="dot complete"></span>
+        </div>
+    </div>
+
+    <!-- Success Scene -->
+    <div id="scene-success" class="scene">
+        <div class="film-grain"></div>
+        <div class="content-wrapper final-scene">
+            <div class="hearts-burst">
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+                <span class="heart">♥</span>
+            </div>
+            <h1 class="success-title">Case Closed ♥</h1>
+            <p class="success-message">
+                The best mystery of all has the happiest ending.
+            </p>
+            <button class="btn-primary" onclick="replay()">Investigate Again</button>
+        </div>
+    </div>
+
+    <!-- Photo Collage Modal -->
+    <div id="collage-modal" class="collage-modal">
+        <div class="collage-overlay" onclick="closeCollage()"></div>
+        <div class="collage-content">
+            <button class="collage-close" onclick="closeCollage()">✕</button>
+            <h3 class="collage-title">Evidence Photos</h3>
+            <div id="collage-grid" class="collage-grid">
+                <!-- Photos will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-Screen Photo Viewer -->
+    <div id="photo-viewer" class="photo-viewer" onclick="closePhotoViewer()">
+        <div class="photo-viewer-content" onclick="event.stopPropagation()">
+            <button class="photo-viewer-close" onclick="closePhotoViewer()">✕</button>
+            <img id="photo-viewer-img" src="" alt="">
+            <div id="photo-viewer-caption" class="photo-viewer-caption"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
