@@ -10,6 +10,9 @@ function transitionToScene(currentSceneId, nextSceneId) {
     const currentScene = document.getElementById(currentSceneId);
     const nextScene = document.getElementById(nextSceneId);
     
+    // Don't leave focus on a button that is about to be hidden
+    document.activeElement.blur();
+
     // Fade out current scene
     currentScene.classList.add('fade-out');
     
@@ -18,6 +21,13 @@ function transitionToScene(currentSceneId, nextSceneId) {
         currentScene.classList.remove('active', 'fade-out');
         nextScene.classList.add('active');
     }, 1000);
+}
+
+// Return to the home screen and restart the story
+function goHome() {
+    const current = document.querySelector('.scene.active');
+    storyPath = { choice1: null, choice2: null, choice3: null };
+    transitionToScene(current.id, 'scene-home');
 }
 
 // Start the investigation
@@ -77,7 +87,11 @@ function replay() {
 // Optional: Add keyboard navigation
 document.addEventListener('keydown', (e) => {
     const activeScene = document.querySelector('.scene.active');
-    const buttons = activeScene.querySelectorAll('button:not([disabled])');
+    // The home screen and crossword handle their own keys
+    if (activeScene.id === 'scene-home' || activeScene.id === 'scene-crossword') return;
+    // A focused button already responds to Enter
+    if (e.key === 'Enter' && activeScene.contains(e.target) && e.target.closest('button')) return;
+    const buttons = activeScene.querySelectorAll('button:not([disabled]):not(.btn-home)');
     
     // Enter key triggers first button
     if (e.key === 'Enter' && buttons.length > 0) {
@@ -95,13 +109,16 @@ document.addEventListener('keydown', (e) => {
 
 // Add fade-in effect on page load
 window.addEventListener('load', () => {
-    const openingScene = document.getElementById('scene-opening');
-    openingScene.style.opacity = '0';
+    const homeScene = document.getElementById('scene-home');
+    homeScene.style.opacity = '0';
     
     setTimeout(() => {
-        openingScene.style.transition = 'opacity 2s ease';
-        openingScene.style.opacity = '1';
+        homeScene.style.transition = 'opacity 2s ease';
+        homeScene.style.opacity = '1';
     }, 100);
+
+    // Drop the inline styles so later scene changes can fade it out
+    setTimeout(() => homeScene.removeAttribute('style'), 2200);
 });
 
 // Optional: Track time spent on experience
