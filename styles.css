@@ -535,3 +535,7 @@ button.btn-maybe.btn-yes:hover { background: var(--ink); }
 .hint-heart:hover:not(:disabled) { transform: scale(1.25); }
 .hint-heart:disabled { color: var(--folder); cursor: default; }
 .hint-note { min-height: 2rem; font-family: var(--font-hand); font-size: 1.5rem; color: var(--pen); }
+.hint-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+.hint-help { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--ink); background: white; font-family: var(--font-display); cursor: pointer; }
+.hint-help[aria-expanded="true"] { background: var(--ink); color: white; }
+.hint-explain { max-width: 22rem; margin: 0.5rem auto; }
