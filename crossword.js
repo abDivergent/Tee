@@ -281,7 +281,20 @@ const crosswordPuzzles = [
         });
 
         const columns = Math.max(...[...cells.values()].map(c => c.col)) + 1;
+        const rows = Math.max(...[...cells.values()].map(c => c.row)) + 1;
         grid.style.setProperty('--cols', columns);
+
+        // Black squares fill every position that holds no letter
+        for (let row = 0; row < rows; row++) {
+            for (let col = 0; col < columns; col++) {
+                if (cells.has(key(row, col))) continue;
+                const block = document.createElement('div');
+                block.className = 'cw-block';
+                block.style.gridRow = row + 1;
+                block.style.gridColumn = col + 1;
+                grid.appendChild(block);
+            }
+        }
 
         cells.forEach(cell => {
             const wrapper = document.createElement('div');

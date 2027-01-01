@@ -979,3 +979,124 @@ button.btn-maybe:hover::before {
     background: white;
     border: 2px solid var(--brown);
 }
+
+/* Newspaper theme: home screen and crossword */
+#scene-home,
+#scene-crossword {
+    --paper: #f4f1e8;
+    --ink: #161616;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+#scene-home .film-grain,
+#scene-crossword .film-grain {
+    opacity: 0.35;
+    animation: none;
+}
+
+.masthead,
+.home-headline,
+#scene-crossword .scene-title,
+#scene-crossword .cw-clues h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--ink);
+    text-shadow: none;
+}
+
+.masthead {
+    font-size: clamp(2.2rem, 9vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.masthead-kicker,
+.masthead-rule {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.75rem;
+}
+
+.masthead-rule {
+    border-top: 3px double var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 0.4rem 0;
+    margin: 0.5rem 0 1.5rem;
+}
+
+#scene-home .btn-choice,
+#scene-home .btn-home,
+#scene-crossword .btn-home {
+    background: white;
+    border: 2px solid var(--ink);
+}
+
+#scene-home .btn-choice:hover {
+    background: #ffe169;
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: translate(-3px, -3px);
+}
+
+#scene-home .choice-label,
+#scene-home .choice-desc,
+#scene-crossword .btn-home,
+#scene-crossword .cw-picker,
+#scene-crossword .cw-status,
+#scene-crossword .cw-clue {
+    color: var(--ink);
+}
+
+#scene-crossword .scene-title {
+    border-top: 3px double var(--ink);
+    border-bottom: 3px double var(--ink);
+    padding: 0.4rem 0;
+}
+
+#scene-crossword .cw-picker select {
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+#scene-crossword .cw-grid {
+    --size: min(36px, calc((100vw - 2rem - 24px) / var(--cols)));
+    width: max-content;
+    margin: 0 auto;
+    gap: 1px;
+    padding: 2px;
+    background: var(--ink);
+}
+
+.cw-block {
+    background: var(--ink);
+}
+
+#scene-crossword .cw-cell input { border: none; background: white; }
+#scene-crossword .cw-cell.in-word input { background: #cfe4ff; }
+#scene-crossword .cw-cell.right input { background: #cdeac0; }
+#scene-crossword .cw-cell.wrong input { background: #f4b6b6; }
+#scene-crossword .cw-cell input:focus { background: #ffe169; outline: none; }
+
+#scene-crossword .btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    box-shadow: none;
+    padding: 0.7rem 2rem;
+}
+
+#scene-crossword .btn-primary:hover {
+    background: #444;
+}
+
+#scene-crossword .cw-clues {
+    border-top: 1px solid var(--ink);
+    padding-top: 1rem;
+}
+
+#scene-crossword .cw-clues h3 {
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--ink);
+}
+
+#scene-crossword .cw-clue.active {
+    background: #cfe4ff;
+}
