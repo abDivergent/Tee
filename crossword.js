@@ -121,16 +121,16 @@ const crosswordPuzzles = [
     { answer: "TICKET", clue: "You need it to board" },
     { answer: "CAMERA", clue: "It takes photos" }
   ] },
-  { title: 'Special Puzzle', words: [
-    { answer: 'VALENTINE', clue: 'Will you be my ___?' },
-    { answer: 'DETECTIVE', clue: '"Yes, ___ ♥"' },
-    { answer: 'LITCHI', clue: 'The fruit we both flexed' },
-    { answer: 'SCONES', clue: 'What got compiled' },
-    { answer: 'COFFEE', clue: '"Best ___ imo"' },
-    { answer: 'GOLDEN', clue: '___ Hour Grill' },
-    { answer: 'BUNNY', clue: 'Long ears, and it hides in Lead B 😊' },
-    { answer: 'EGGS', clue: 'The Speckled ___ incident' },
-    { answer: 'MEME', clue: 'Dololo ___ game' }
+  { title: 'Special Puzzle', invitation: true, words: [
+    { answer: "ANNIVERSARY", clue: "What we're celebrating" },
+    { answer: "SEVENTEEN", clue: "Save this day of the month" },
+    { answer: "JANUARY", clue: "The month to keep free" },
+    { answer: "SUNDAY", clue: "The day of the week you're mine" },
+    { answer: "FOUR", clue: "Be ready by ___ o'clock" },
+    { answer: "GOLDEN", clue: "___ Hour Grill, take two" },
+    { answer: "SMART", clue: "Dress code, first half" },
+    { answer: "CASUAL", clue: "Dress code, second half: don't overdo it" },
+    { answer: "DATE", clue: "What I'm asking you on" }
   ] }
 ];
 
@@ -254,7 +254,28 @@ const crosswordPuzzles = [
         return next;
     }
 
+    const envelope = document.getElementById('invite-envelope');
+    const card = document.getElementById('invite-card');
+    const accept = document.getElementById('invite-accept');
+
+    function hideInvitation() {
+        envelope.hidden = card.hidden = true;
+        accept.disabled = false;
+        accept.textContent = "It's a date ♥";
+    }
+
+    envelope.addEventListener('click', () => {
+        envelope.hidden = true;
+        card.hidden = false;
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    accept.addEventListener('click', () => {
+        accept.disabled = true;
+        accept.textContent = 'See you on the 17th ♥';
+    });
+
     function load(index) {
+        hideInvitation();
         words = buildLayout(crosswordPuzzles[index].words);
         const saved = typed.get(index) || new Map();
         typed.set(index, saved);
@@ -385,6 +406,7 @@ const crosswordPuzzles = [
     function checkSolved() {
         const solved = [...cells.values()].every(c => c.input.value === c.letter);
         status.classList.toggle('done', solved);
+        if (solved && crosswordPuzzles[picker.value].invitation) envelope.hidden = !card.hidden;
         if (solved) status.textContent = 'Puzzle solved. Brilliant work, Detective ♥';
         return solved;
     }
@@ -403,6 +425,7 @@ const crosswordPuzzles = [
             c.wrapper.classList.remove('right', 'wrong');
         });
         typed.get(Number(picker.value)).clear();
+        hideInvitation();
         status.textContent = '';
     });
 
