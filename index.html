@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
     <!-- Home Screen -->
@@ -182,7 +182,11 @@
                 <span class="heart">♥</span>
                 <span class="heart">♥</span>
             </div>
-            <h2 class="scene-title">Case Solved</h2>
+            <h2 class="scene-title"><span class="solved-stamp">Case Solved</span></h2>
+            <figure class="polaroid pinned">
+                <img src="images/us and jesus in between.jpeg" alt="The two of us">
+                <figcaption>The prime suspects</figcaption>
+            </figure>
             <p class="narration">
                 Every clue led here. Every moment that felt too late, too early, and too unreal... They all converge to this one moment, this one question.
             </p>
@@ -191,10 +195,12 @@
                 <button class="btn-choice btn-yes" onclick="answerYes()">
                     <span class="choice-label">Yes, Detective ♥</span>
                 </button>
-                <button class="btn-maybe">
+                <button class="btn-maybe" onclick="revealEvidence()">
                     <span class="choice-label">I need more evidence...</span>
                 </button>
             </div>
+            <div id="more-evidence" class="more-evidence" aria-live="polite"></div>
+            <p id="evidence-verdict" class="success-message" role="status"></p>
         </div>
         <div class="progress-indicator">
             <span class="dot complete"></span>
@@ -247,7 +253,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
     <script src="crossword.js?v=3"></script>
 </body>
 </html>

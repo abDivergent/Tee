@@ -156,10 +156,9 @@ button:focus-visible, select:focus-visible { outline: 3px solid var(--pen); outl
 .choice-desc { display: block; }
 .btn-yes { background: var(--stamp); border-color: var(--stamp); color: white; text-align: center; }
 .btn-yes:hover { background: var(--ink); }
-button.btn-maybe { cursor: not-allowed; text-align: center; }
-button.btn-maybe:hover { background: #ddd; }
-button.btn-maybe:hover span { display: none; }
-button.btn-maybe:hover::before { content: "Your rejection has been rejected"; font-family: var(--font-display); }
+button.btn-maybe { text-align: center; }
+button.btn-maybe:hover { background: var(--folder); }
+button.btn-maybe.btn-yes:hover { background: var(--ink); }
 
 /* Progress */
 .progress-indicator { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-shrink: 0; }
@@ -492,3 +491,17 @@ button.btn-maybe:hover::before { content: "Your rejection has been rejected"; fo
 }
 
 .collage-title { padding-inline: 2.5rem; }
+
+/* Case Solved: stamp and polaroids */
+.solved-stamp { display: inline-block; color: var(--stamp); border: 4px double var(--stamp); padding: 0.2rem 1rem; transform: rotate(-3deg); }
+.polaroid { background: white; padding: 0.6rem 0.6rem 0.4rem; box-shadow: 0 4px 12px var(--shadow); transform: rotate(-2deg); }
+.polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.polaroid figcaption { font-family: var(--font-hand); font-size: 1.35rem; line-height: 1.1; padding-top: 0.3rem; color: var(--pen); }
+.pinned { position: relative; width: min(60%, 13rem); margin: 1.5rem auto; }
+.pinned::before { content: ""; position: absolute; top: -8px; left: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; background: var(--stamp); box-shadow: 0 3px 4px var(--shadow); }
+.more-evidence { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.more-evidence:empty, #evidence-verdict:empty { display: none; }
+.more-evidence .polaroid { animation: drop 0.4s ease-out; }
+.more-evidence .polaroid:nth-child(even) { transform: rotate(2deg); }
+@keyframes drop { from { opacity: 0; transform: translateY(-2rem) rotate(8deg); } }
+#evidence-verdict { margin: 1rem 0 0; }
