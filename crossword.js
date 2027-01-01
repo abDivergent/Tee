@@ -121,16 +121,18 @@ const crosswordPuzzles = [
     { answer: "TICKET", clue: "You need it to board" },
     { answer: "CAMERA", clue: "It takes photos" }
   ] },
-  { title: 'Special Puzzle', words: [
-    { answer: 'VALENTINE', clue: 'Will you be my ___?' },
-    { answer: 'DETECTIVE', clue: '"Yes, ___ ♥"' },
-    { answer: 'LITCHI', clue: 'The fruit we both flexed' },
-    { answer: 'SCONES', clue: 'What got compiled' },
-    { answer: 'COFFEE', clue: '"Best ___ imo"' },
-    { answer: 'GOLDEN', clue: '___ Hour Grill' },
-    { answer: 'BUNNY', clue: 'Long ears, and it hides in Lead B 😊' },
-    { answer: 'EGGS', clue: 'The Speckled ___ incident' },
-    { answer: 'MEME', clue: 'Dololo ___ game' }
+  { title: 'Special Puzzle', invitation: true, words: [
+    { answer: "ANNIVERSARY", clue: "Yearly celebration" },
+    { answer: "SEVENTEEN", clue: "Sixteen plus one" },
+    { answer: "JANUARY", clue: "First month of the year" },
+    { answer: "SUNDAY", clue: "Day before Monday" },
+    { answer: "FOUR", clue: "Number of sides on a square" },
+    { answer: "GOLDEN", clue: "Like the colour of honey" },
+    { answer: "HOUR", clue: "Sixty minutes" },
+    { answer: "GRILL", clue: "Cook over direct heat" },
+    { answer: "SMART", clue: "Clever" },
+    { answer: "CASUAL", clue: "Relaxed and informal" },
+    { answer: "DATE", clue: "Sweet fruit from a palm" }
   ] }
 ];
 
@@ -254,7 +256,84 @@ const crosswordPuzzles = [
         return next;
     }
 
+    const envelope = document.getElementById('invite-envelope');
+    const card = document.getElementById('invite-card');
+    const accept = document.getElementById('invite-accept');
+
+    function hideInvitation() {
+        envelope.hidden = card.hidden = true;
+        accept.disabled = false;
+        accept.textContent = "It's a date ♥";
+    }
+
+    envelope.addEventListener('click', () => {
+        envelope.hidden = true;
+        card.hidden = false;
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    accept.addEventListener('click', () => {
+        accept.disabled = true;
+        accept.textContent = 'See you on the 17th ♥';
+    });
+
+    // Hints: each heart fills in one letter, six per puzzle
+    const hintNotes = [
+        'A little love, a little letter.',
+        'Because you asked so nicely.',
+        "I can't watch you struggle.",
+        'Okay, but you owe me a kiss.',
+        'That one costs two kisses.',
+        "Last heart. I know you've got this."
+    ];
+    const heartsUsed = new Map(); // per puzzle
+    const help = document.getElementById('hint-help');
+    const explain = document.getElementById('hint-explain');
+    help.addEventListener('click', () => {
+        explain.hidden = !explain.hidden;
+        help.setAttribute('aria-expanded', String(!explain.hidden));
+    });
+    const hintNote = document.getElementById('hint-note');
+    const hearts = hintNotes.map((note, i) => {
+        const heart = document.createElement('button');
+        heart.className = 'hint-heart';
+        heart.textContent = '♥';
+        heart.setAttribute('aria-label', `Hint ${i + 1} of ${hintNotes.length}`);
+        heart.addEventListener('click', giveHint);
+        document.getElementById('hint-hearts').appendChild(heart);
+        return heart;
+    });
+
+    // Fade the hearts already spent on the selected puzzle
+    function showHints() {
+        const used = heartsUsed.get(Number(picker.value)) || 0;
+        hearts.forEach((heart, i) => { heart.disabled = i >= hearts.length - used; });
+        hintNote.textContent = used ? hintNotes[used - 1] : '';
+    }
+
+    function giveHint() {
+        // Help with the selected word; if it is already right, the next unfinished one
+        const unfinished = word => word && word.cells.some(c => c.input.value !== c.letter);
+        const selected = current && current.words[direction];
+        const word = unfinished(selected) ? selected : words.find(unfinished);
+        if (!word) return;
+
+        const cell = word.cells.find(c => c.input.value !== c.letter);
+        cell.input.value = cell.letter;
+        typed.get(Number(picker.value)).set(key(cell.row, cell.col), cell.letter);
+        cell.wrapper.classList.remove('wrong');
+        cell.wrapper.classList.add('right');
+        direction = word.dir;
+        select(cell);
+
+        const index = Number(picker.value);
+        heartsUsed.set(index, (heartsUsed.get(index) || 0) + 1);
+        showHints();
+        if ([...cells.values()].every(c => c.input.value)) checkSolved();
+    }
+
     function load(index) {
+        hideInvitation();
+        showHints();
         words = buildLayout(crosswordPuzzles[index].words);
         const saved = typed.get(index) || new Map();
         typed.set(index, saved);
@@ -384,6 +463,8 @@ const crosswordPuzzles = [
 
     function checkSolved() {
         const solved = [...cells.values()].every(c => c.input.value === c.letter);
+        status.classList.toggle('done', solved);
+        if (solved && crosswordPuzzles[picker.value].invitation) envelope.hidden = !card.hidden;
         if (solved) status.textContent = 'Puzzle solved. Brilliant work, Detective ♥';
         return solved;
     }
@@ -402,6 +483,9 @@ const crosswordPuzzles = [
             c.wrapper.classList.remove('right', 'wrong');
         });
         typed.get(Number(picker.value)).clear();
+        heartsUsed.delete(Number(picker.value));
+        showHints();
+        hideInvitation();
         status.textContent = '';
     });
 

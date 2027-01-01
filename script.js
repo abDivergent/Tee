@@ -13,6 +13,8 @@ function transitionToScene(currentSceneId, nextSceneId) {
     // Don't leave focus on a button that is about to be hidden
     document.activeElement.blur();
 
+    if (nextSceneId === 'scene-final') resetEvidence();
+
     // Fade out current scene
     currentScene.classList.add('fade-out');
     
@@ -69,6 +71,51 @@ function answerYes() {
     
     // Optional: Log the story path taken
     console.log('Story path taken:', storyPath);
+}
+
+// Each "I need more evidence..." press drops another photo on the desk
+const extraEvidence = [
+    { src: 'images/2/where it all started, virtually.jpeg', note: 'Exhibit 1: where it all started' },
+    { src: 'images/Sorcery duo.jpeg', note: 'Exhibit 2: still not convinced?' },
+    { src: 'images/big litchi flex.jpeg', note: 'Exhibit 3: litchis were purchased' },
+    { src: 'images/final one.jpeg', note: 'Exhibit 4: ok, final one' }
+];
+
+function revealEvidence() {
+    const pile = document.getElementById('more-evidence');
+    const exhibit = extraEvidence[pile.children.length];
+
+    // Out of exhibits: the button now says yes
+    if (!exhibit) {
+        answerYes();
+        return;
+    }
+
+    const figure = document.createElement('figure');
+    figure.className = 'polaroid';
+    const img = document.createElement('img');
+    img.src = exhibit.src;
+    img.alt = exhibit.note;
+    const caption = document.createElement('figcaption');
+    caption.textContent = exhibit.note;
+    figure.append(img, caption);
+    pile.appendChild(figure);
+    img.addEventListener('load', () => figure.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+
+    if (pile.children.length === extraEvidence.length) {
+        document.getElementById('evidence-verdict').textContent = 'The evidence is overwhelming.';
+        const button = document.querySelector('.btn-maybe');
+        button.classList.add('btn-yes');
+        button.querySelector('.choice-label').textContent = 'Fine... Yes, Detective ♥';
+    }
+}
+
+function resetEvidence() {
+    document.getElementById('more-evidence').innerHTML = '';
+    document.getElementById('evidence-verdict').textContent = '';
+    const button = document.querySelector('.btn-maybe');
+    button.classList.remove('btn-yes');
+    button.querySelector('.choice-label').textContent = 'I need more evidence...';
 }
 
 // Replay the experience

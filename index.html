@@ -6,26 +6,25 @@
     <title>Case File #0214</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
     <!-- Home Screen -->
     <div id="scene-home" class="scene active">
-        <div class="film-grain"></div>
         <div class="content-wrapper">
-            <p class="masthead-kicker">Special Edition</p>
-            <h1 class="masthead">The Daily Detective</h1>
-            <p class="masthead-rule">Mysteries &amp; Puzzles</p>
-            <h2 class="home-headline">Where to, Detective?</h2>
-            <div class="choices">
-                <button class="btn-choice" onclick="transitionToScene('scene-home', 'scene-opening')">
-                    <span class="choice-label">The Valentine Mystery</span>
-                    <span class="choice-desc">Case File #0214</span>
+            <h1 class="title">Where to, Detective?</h1>
+            <p class="narration">Two files are waiting on your desk. Open one.</p>
+            <div class="folders">
+                <button class="folder" onclick="transitionToScene('scene-home', 'scene-opening')">
+                    <span class="folder-tab">Case File #0214</span>
+                    <span class="folder-name">The Valentine Mystery</span>
+                    <span class="folder-desc">Follow the evidence to one last question</span>
                 </button>
-                <button class="btn-choice" onclick="transitionToScene('scene-home', 'scene-crossword')">
-                    <span class="choice-label">The Crossword</span>
-                    <span class="choice-desc">Crack the clues, one square at a time</span>
+                <button class="folder" onclick="transitionToScene('scene-home', 'scene-crossword')">
+                    <span class="folder-tab">Puzzle File</span>
+                    <span class="folder-name">The Crossword</span>
+                    <span class="folder-desc">Ten quick puzzles and one special one</span>
                 </button>
             </div>
         </div>
@@ -33,29 +32,56 @@
 
     <!-- Crossword -->
     <div id="scene-crossword" class="scene scene-scroll">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper crossword-wrapper">
             <h2 class="scene-title">The Crossword</h2>
             <label class="cw-picker">Puzzle
                 <select id="crossword-picker"></select>
             </label>
+            <div class="cw-layout">
+            <div class="cw-board">
             <div id="crossword-grid" class="cw-grid"></div>
+            <div class="hint-box">
+                <div class="hint-row">
+                    <div id="hint-hearts"></div>
+                    <button id="hint-help" class="hint-help" aria-label="How to get hints" aria-expanded="false" aria-controls="hint-explain">?</button>
+                </div>
+                <p id="hint-explain" class="hint-explain" hidden>
+                    Stuck? Tap the word you want help with, then tap a heart. Each heart fills in one letter.
+                    You get six per puzzle, and Clear gives them back.
+                </p>
+                <p id="hint-note" class="hint-note" role="status"></p>
+            </div>
             <p id="crossword-status" class="cw-status" role="status"></p>
+            <button id="invite-envelope" class="envelope" hidden>
+                <span>Confidential</span>
+                Open your invitation
+            </button>
+            <div id="invite-card" class="invite-card" hidden>
+                <h3>Your words make an invitation</h3>
+                <p class="invite-message">
+                    Will you go on a <b>date</b> with me for our <b>anniversary</b>?
+                    Meet me on <b>Sunday</b>, <b>seventeen</b> <b>January</b>, at <b>four</b> o'clock (16:00),
+                    at <b>Golden</b> <b>Hour</b> <b>Grill</b>.
+                    Dress <b>smart</b> <b>casual</b>.
+                </p>
+                <button id="invite-accept" class="btn-primary">It's a date ♥</button>
+            </div>
             <div class="cw-actions">
                 <button id="crossword-check" class="btn-primary">Check</button>
-                <button id="crossword-clear" class="btn-primary">Clear</button>
+                <button id="crossword-clear" class="btn-primary btn-quiet">Clear</button>
+            </div>
             </div>
             <div class="cw-clues">
                 <div><h3>Across</h3><ul id="clues-across"></ul></div>
                 <div><h3>Down</h3><ul id="clues-down"></ul></div>
+            </div>
             </div>
         </div>
     </div>
 
     <!-- Opening Scene -->
     <div id="scene-opening" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper">
             <div class="case-file-stamp">CASE FILE #0214</div>
@@ -76,7 +102,6 @@
 
     <!-- Choice 1: The First Clue -->
     <div id="scene-choice1" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper">
             <h2 class="scene-title">The First Clue</h2>
@@ -105,7 +130,6 @@
 
     <!-- Choice 2: Gathering Evidence -->
     <div id="scene-choice2" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper">
             <h2 class="scene-title">Gathering Evidence</h2>
@@ -146,7 +170,6 @@
 
     <!-- Choice 3: The Revelation -->
     <div id="scene-choice3" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper">
             <h2 class="scene-title">The Revelation</h2>
@@ -175,7 +198,6 @@
 
     <!-- Final Scene: The Question -->
     <div id="scene-final" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper final-scene">
             <div class="hearts-animation">
@@ -185,7 +207,11 @@
                 <span class="heart">♥</span>
                 <span class="heart">♥</span>
             </div>
-            <h2 class="scene-title">Case Solved</h2>
+            <h2 class="scene-title"><span class="solved-stamp">Case Solved</span></h2>
+            <figure class="polaroid pinned">
+                <img src="images/us and jesus in between.jpeg" alt="The two of us">
+                <figcaption>The prime suspects</figcaption>
+            </figure>
             <p class="narration">
                 Every clue led here. Every moment that felt too late, too early, and too unreal... They all converge to this one moment, this one question.
             </p>
@@ -194,10 +220,12 @@
                 <button class="btn-choice btn-yes" onclick="answerYes()">
                     <span class="choice-label">Yes, Detective ♥</span>
                 </button>
-                <button class="btn-maybe">
-                    <span class="choice-label" class="choice-label">I need more evidence...</span>
+                <button class="btn-maybe" onclick="revealEvidence()">
+                    <span class="choice-label">I need more evidence...</span>
                 </button>
             </div>
+            <div id="more-evidence" class="more-evidence" aria-live="polite"></div>
+            <p id="evidence-verdict" class="success-message" role="status"></p>
         </div>
         <div class="progress-indicator">
             <span class="dot complete"></span>
@@ -209,7 +237,6 @@
 
     <!-- Success Scene -->
     <div id="scene-success" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper final-scene">
             <div class="hearts-burst">
@@ -251,7 +278,7 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
-    <script src="crossword.js"></script>
+    <script src="script.js?v=9"></script>
+    <script src="crossword.js?v=9"></script>
 </body>
 </html>
