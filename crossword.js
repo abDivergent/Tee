@@ -276,8 +276,56 @@ const crosswordPuzzles = [
         accept.textContent = 'See you on the 17th ♥';
     });
 
+    // Hints for the Special Puzzle: each heart fills in one letter
+    const hintNotes = [
+        'A little love, a little letter.',
+        'Because you asked so nicely.',
+        "I can't watch you struggle.",
+        'Okay, but you owe me a kiss.',
+        'That one costs two kisses.',
+        "Last heart. I know you've got this."
+    ];
+    const hintBox = document.getElementById('hint-box');
+    const hintNote = document.getElementById('hint-note');
+    const hearts = hintNotes.map((note, i) => {
+        const heart = document.createElement('button');
+        heart.className = 'hint-heart';
+        heart.textContent = '♥';
+        heart.setAttribute('aria-label', `Hint ${i + 1} of ${hintNotes.length}`);
+        heart.addEventListener('click', () => giveHint(heart));
+        document.getElementById('hint-hearts').appendChild(heart);
+        return heart;
+    });
+
+    function resetHints() {
+        hearts.forEach(heart => { heart.disabled = false; });
+        hintNote.textContent = '';
+    }
+
+    function giveHint(heart) {
+        // Help with the selected word; if it is already right, the next unfinished one
+        const unfinished = word => word && word.cells.some(c => c.input.value !== c.letter);
+        const selected = current && current.words[direction];
+        const word = unfinished(selected) ? selected : words.find(unfinished);
+        if (!word) return;
+
+        const cell = word.cells.find(c => c.input.value !== c.letter);
+        cell.input.value = cell.letter;
+        typed.get(Number(picker.value)).set(key(cell.row, cell.col), cell.letter);
+        cell.wrapper.classList.remove('wrong');
+        cell.wrapper.classList.add('right');
+        direction = word.dir;
+        select(cell);
+
+        heart.disabled = true;
+        const left = hearts.filter(h => !h.disabled).length;
+        hintNote.textContent = hintNotes[hintNotes.length - 1 - left];
+        if ([...cells.values()].every(c => c.input.value)) checkSolved();
+    }
+
     function load(index) {
         hideInvitation();
+        hintBox.hidden = !crosswordPuzzles[index].invitation;
         words = buildLayout(crosswordPuzzles[index].words);
         const saved = typed.get(index) || new Map();
         typed.set(index, saved);
@@ -427,6 +475,7 @@ const crosswordPuzzles = [
             c.wrapper.classList.remove('right', 'wrong');
         });
         typed.get(Number(picker.value)).clear();
+        resetHints();
         hideInvitation();
         status.textContent = '';
     });

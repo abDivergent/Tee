@@ -528,3 +528,10 @@ button.btn-maybe.btn-yes:hover { background: var(--ink); }
     .cw-picker option:hover,
     .cw-picker option:focus { background: var(--stamp); color: white; }
 }
+
+/* Hint hearts */
+.hint-box { margin-top: 1rem; }
+.hint-heart { background: none; border: none; cursor: pointer; font-size: 2rem; line-height: 1; padding: 0.25rem 0.3rem; color: var(--stamp); transition: transform 0.2s ease; }
+.hint-heart:hover:not(:disabled) { transform: scale(1.25); }
+.hint-heart:disabled { color: var(--folder); cursor: default; }
+.hint-note { min-height: 2rem; font-family: var(--font-hand); font-size: 1.5rem; color: var(--pen); }

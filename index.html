@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
     <!-- Home Screen -->
@@ -41,6 +41,11 @@
             <div class="cw-layout">
             <div class="cw-board">
             <div id="crossword-grid" class="cw-grid"></div>
+            <div id="hint-box" class="hint-box" hidden>
+                <p>Stuck? Pick a word, then tap a heart.</p>
+                <div id="hint-hearts"></div>
+                <p id="hint-note" class="hint-note" role="status"></p>
+            </div>
             <p id="crossword-status" class="cw-status" role="status"></p>
             <button id="invite-envelope" class="envelope" hidden>
                 <span>Confidential</span>
@@ -267,7 +272,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=7"></script>
-    <script src="crossword.js?v=7"></script>
+    <script src="script.js?v=8"></script>
+    <script src="crossword.js?v=8"></script>
 </body>
 </html>
