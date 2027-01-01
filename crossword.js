@@ -286,6 +286,43 @@ const crosswordPuzzles = [
         "Last heart. I know you've got this."
     ];
     const heartsUsed = new Map(); // per puzzle
+    // Progress is saved in this browser. A puzzle whose words change starts afresh.
+    const storageKey = 'crossword-progress';
+    const signature = index => crosswordPuzzles[index].words.map(w => w.answer).join();
+
+    function readStore() {
+        try {
+            return JSON.parse(localStorage.getItem(storageKey)) || {};
+        } catch {
+            return {}; // storage blocked or unreadable: play without saving
+        }
+    }
+
+    function save() {
+        const index = Number(picker.value);
+        const store = readStore();
+        store[crosswordPuzzles[index].title] = {
+            words: signature(index),
+            letters: [...typed.get(index)].filter(([, letter]) => letter),
+            hearts: heartsUsed.get(index) || 0
+        };
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(store));
+        } catch {
+            // storage full or blocked: progress lasts until the page closes
+        }
+    }
+
+    function restore() {
+        const store = readStore();
+        crosswordPuzzles.forEach((puzzle, index) => {
+            const entry = store[puzzle.title];
+            if (!entry || entry.words !== signature(index)) return;
+            typed.set(index, new Map(entry.letters));
+            heartsUsed.set(index, entry.hearts);
+        });
+    }
+
     const help = document.getElementById('hint-help');
     const explain = document.getElementById('hint-explain');
     help.addEventListener('click', () => {
@@ -328,6 +365,7 @@ const crosswordPuzzles = [
         const index = Number(picker.value);
         heartsUsed.set(index, (heartsUsed.get(index) || 0) + 1);
         showHints();
+        save();
         if ([...cells.values()].every(c => c.input.value)) checkSolved();
     }
 
@@ -421,6 +459,7 @@ const crosswordPuzzles = [
                 const letters = input.value.toUpperCase().replace(/[^A-Z]/g, '');
                 input.value = letters.slice(-1);
                 saved.set(key(cell.row, cell.col), input.value);
+                        save();
                 wrapper.classList.remove('wrong', 'right');
                 status.textContent = '';
                 if (input.value) {
@@ -443,6 +482,7 @@ const crosswordPuzzles = [
                     if (previous) {
                         previous.input.value = '';
                         saved.delete(key(previous.row, previous.col));
+                        save();
                         previous.wrapper.classList.remove('wrong', 'right');
                     }
                 } else if (/^[a-z]$/i.test(e.key) && input.value && !e.ctrlKey && !e.metaKey) {
@@ -493,6 +533,7 @@ const crosswordPuzzles = [
         typed.get(Number(picker.value)).clear();
         heartsUsed.delete(Number(picker.value));
         showHints();
+        save();
         hideInvitation();
         status.textContent = '';
     });
@@ -500,5 +541,6 @@ const crosswordPuzzles = [
     crosswordPuzzles.forEach((puzzle, i) => picker.add(new Option(puzzle.title, i)));
     picker.addEventListener('change', () => load(Number(picker.value)));
     picker.value = 0;
+    restore();
     load(0);
 })();
