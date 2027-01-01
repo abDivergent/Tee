@@ -541,3 +541,7 @@ button.btn-maybe.btn-yes:hover { background: var(--ink); }
 .hint-explain { max-width: 22rem; margin: 0.5rem auto; }
 
 .sealed-file { display: table; margin: 1.5rem auto; padding: 0.5rem 1.2rem; font-family: var(--font-display); color: var(--stamp); border: 3px double var(--stamp); transform: rotate(-3deg); }
+
+.countdown { text-align: center; font-family: var(--font-hand); font-size: 1.7rem; color: var(--pen); font-variant-numeric: tabular-nums; }
+.calendar-links { margin-top: 1rem; }
+.calendar-links a { display: inline-block; margin: 0.25rem 0.5rem; color: var(--pen); }

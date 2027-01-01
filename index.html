@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
     <!-- Home Screen -->
@@ -39,6 +39,7 @@
                 <select id="crossword-picker"></select>
             </label>
             <p id="sealed-file" class="sealed-file" hidden>Sealed file. Come back on 5 January ♥</p>
+            <p id="countdown" class="countdown" hidden></p>
             <div class="cw-layout">
             <div class="cw-board">
             <div id="crossword-grid" class="cw-grid"></div>
@@ -67,6 +68,11 @@
                     Dress <b>smart</b> <b>casual</b>.
                 </p>
                 <button id="invite-accept" class="btn-primary">It's a date ♥</button>
+                <p class="calendar-links">
+                    Save the date:
+                    <a href="anniversary.ics">Apple or Outlook</a>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Anniversary+date&amp;dates=20270117T140000Z/20270117T160000Z&amp;location=Golden+Hour+Grill&amp;details=Dress+smart+casual" target="_blank" rel="noopener">Google Calendar</a>
+                </p>
             </div>
             <div class="cw-actions">
                 <button id="crossword-check" class="btn-primary">Check</button>
@@ -279,7 +285,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=11"></script>
-    <script src="crossword.js?v=11"></script>
+    <script src="script.js?v=12"></script>
+    <script src="crossword.js?v=12"></script>
 </body>
 </html>
