@@ -374,10 +374,35 @@ const crosswordPuzzles = [
     const sealed = document.getElementById('sealed-file');
     const layout = document.querySelector('.cw-layout');
 
+    // Tick down on the sealed file, and open it the moment it unlocks
+    const countdown = document.getElementById('countdown');
+    let timer = null;
+
+    function tick() {
+        const left = Math.ceil((unlockDate - new Date()) / 1000);
+        if (left <= 0) {
+            load(Number(picker.value));
+            return;
+        }
+        const parts = [
+            [Math.floor(left / 86400), 'day'],
+            [Math.floor(left / 3600) % 24, 'hour'],
+            [Math.floor(left / 60) % 60, 'minute'],
+            [left % 60, 'second']
+        ];
+        countdown.textContent = 'Opens in ' + parts.map(([n, unit]) => `${n} ${unit}${n === 1 ? '' : 's'}`).join(', ');
+    }
+
     function load(index) {
         const locked = !!crosswordPuzzles[index].invitation && new Date() < unlockDate;
         sealed.hidden = !locked;
         layout.hidden = locked;
+        countdown.hidden = !locked;
+        clearInterval(timer);
+        if (locked) {
+            tick();
+            timer = setInterval(tick, 1000);
+        }
         hideInvitation();
         showHints();
         words = buildLayout(crosswordPuzzles[index].words);
