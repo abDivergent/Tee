@@ -514,3 +514,17 @@ button.btn-maybe.btn-yes:hover { background: var(--ink); }
 .invite-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: var(--stamp); }
 .invite-message { margin: 1rem 0 1.25rem; font-size: 1.15rem; line-height: 1.9; }
 .invite-message b { font-family: var(--font-hand); font-size: 1.6rem; color: var(--pen); text-transform: uppercase; }
+
+/* Drop-down list: readable highlight */
+.cw-picker option { background: white; color: var(--ink); }
+.cw-picker option:checked { background: var(--folder); color: var(--ink); }
+
+@supports (appearance: base-select) {
+    .cw-picker select,
+    .cw-picker select::picker(select) { appearance: base-select; }
+    .cw-picker select { display: inline-flex; vertical-align: middle; border-radius: 0; }
+    .cw-picker select::picker(select) { background: white; border: 2px solid var(--ink); padding: 0; }
+    .cw-picker option { padding: 0.4rem 0.9rem; }
+    .cw-picker option:hover,
+    .cw-picker option:focus { background: var(--stamp); color: white; }
+}
