@@ -1,6 +1,7 @@
-// Crossword: edit this list to change the puzzle (letters A-Z only).
-// The grid is laid out automatically; each word must share a letter with another.
-const crosswordWords = [
+// Crosswords: edit these lists to change the puzzles (letters A-Z only).
+// Grids are laid out automatically; each word must share a letter with another.
+const crosswordPuzzles = [
+  { title: 'Our Story', words: [
     { answer: 'VALENTINE', clue: 'Will you be my ___?' },
     { answer: 'DETECTIVE', clue: '"Yes, ___ ♥"' },
     { answer: 'LITCHI', clue: 'The fruit we both flexed' },
@@ -10,6 +11,127 @@ const crosswordWords = [
     { answer: 'BUNNY', clue: 'Long ears, and it hides in Lead B 😊' },
     { answer: 'EGGS', clue: 'The Speckled ___ incident' },
     { answer: 'MEME', clue: 'Dololo ___ game' }
+  ] },
+  { title: "Animals", words: [
+    { answer: "ELEPHANT", clue: "Large animal with a trunk" },
+    { answer: "GIRAFFE", clue: "Tallest land animal" },
+    { answer: "PENGUIN", clue: "Bird that swims but cannot fly" },
+    { answer: "LEOPARD", clue: "Spotted big cat" },
+    { answer: "DOLPHIN", clue: "Clever sea mammal" },
+    { answer: "ZEBRA", clue: "Striped grazer" },
+    { answer: "OTTER", clue: "Playful river swimmer" },
+    { answer: "CAMEL", clue: "Desert transport" },
+    { answer: "HIPPO", clue: "River heavyweight" },
+    { answer: "EAGLE", clue: "Bird of prey" }
+  ] },
+  { title: "Food", words: [
+    { answer: "PANCAKE", clue: "Flat breakfast treat" },
+    { answer: "AVOCADO", clue: "Green fruit with a big pip" },
+    { answer: "BILTONG", clue: "Dried meat snack" },
+    { answer: "CHEESE", clue: "Pizza topping from milk" },
+    { answer: "BANANA", clue: "Yellow curved fruit" },
+    { answer: "PASTA", clue: "Italian staple" },
+    { answer: "HONEY", clue: "Made by bees" },
+    { answer: "BREAD", clue: "Bakery loaf" },
+    { answer: "SALAD", clue: "Bowl of greens" },
+    { answer: "APPLE", clue: "Fruit that keeps the doctor away" }
+  ] },
+  { title: "South Africa", words: [
+    { answer: "SPRINGBOK", clue: "National animal" },
+    { answer: "PROTEA", clue: "National flower" },
+    { answer: "PRETORIA", clue: "City of jacarandas" },
+    { answer: "DURBAN", clue: "Port famous for bunny chow" },
+    { answer: "KRUGER", clue: "Big national park" },
+    { answer: "BRAAI", clue: "Outdoor cookout" },
+    { answer: "KAROO", clue: "Semi-desert region" },
+    { answer: "RAND", clue: "Local currency" },
+    { answer: "UBUNTU", clue: "Shared humanity" },
+    { answer: "SOWETO", clue: "Township south-west of Johannesburg" }
+  ] },
+  { title: "Around the World", words: [
+    { answer: "AUSTRALIA", clue: "Home of the kangaroo" },
+    { answer: "PARIS", clue: "City of the Eiffel Tower" },
+    { answer: "EGYPT", clue: "Land of the pyramids" },
+    { answer: "TOKYO", clue: "Capital of Japan" },
+    { answer: "BRAZIL", clue: "Home of the Amazon carnival" },
+    { answer: "NAIROBI", clue: "Capital of Kenya" },
+    { answer: "CANADA", clue: "Maple leaf country" },
+    { answer: "ROME", clue: "City of the Colosseum" },
+    { answer: "SAHARA", clue: "Vast African desert" },
+    { answer: "NILE", clue: "River through Cairo" }
+  ] },
+  { title: "At Home", words: [
+    { answer: "KITCHEN", clue: "Room for cooking" },
+    { answer: "BLANKET", clue: "Warm bed cover" },
+    { answer: "MIRROR", clue: "It shows your reflection" },
+    { answer: "PILLOW", clue: "Head rest" },
+    { answer: "KETTLE", clue: "It boils water" },
+    { answer: "CUPBOARD", clue: "Storage with doors" },
+    { answer: "CARPET", clue: "Floor covering" },
+    { answer: "WINDOW", clue: "Pane in a wall" },
+    { answer: "CHAIR", clue: "Seat for one" },
+    { answer: "SOFA", clue: "Lounge seat" }
+  ] },
+  { title: "Nature", words: [
+    { answer: "MOUNTAIN", clue: "Very high ground" },
+    { answer: "RAINBOW", clue: "Arc of colours" },
+    { answer: "THUNDER", clue: "It follows lightning" },
+    { answer: "FOREST", clue: "Many trees" },
+    { answer: "ISLAND", clue: "Land surrounded by water" },
+    { answer: "RIVER", clue: "It flows to the sea" },
+    { answer: "CLOUD", clue: "White puff in the sky" },
+    { answer: "STORM", clue: "Wild weather" },
+    { answer: "VALLEY", clue: "Low land between hills" },
+    { answer: "OCEAN", clue: "Very large sea" }
+  ] },
+  { title: "Music and Film", words: [
+    { answer: "GUITAR", clue: "Six-stringed instrument" },
+    { answer: "PIANO", clue: "It has black and white keys" },
+    { answer: "DRUMMER", clue: "Keeps the band's beat" },
+    { answer: "CHORUS", clue: "Repeated part of a song" },
+    { answer: "DIRECTOR", clue: "Says 'Action!'" },
+    { answer: "CINEMA", clue: "Place to see a film" },
+    { answer: "POPCORN", clue: "Movie snack" },
+    { answer: "ACTOR", clue: "Performer in a play" },
+    { answer: "OPERA", clue: "Sung drama" },
+    { answer: "DANCE", clue: "Move to music" }
+  ] },
+  { title: "Sport", words: [
+    { answer: "CRICKET", clue: "Game with wickets" },
+    { answer: "RUGBY", clue: "Game with scrums" },
+    { answer: "TENNIS", clue: "Played at Wimbledon" },
+    { answer: "SOCCER", clue: "Bafana Bafana's game" },
+    { answer: "NETBALL", clue: "No dribbling allowed here" },
+    { answer: "MARATHON", clue: "42 km race" },
+    { answer: "SWIMMER", clue: "Athlete in a pool" },
+    { answer: "REFEREE", clue: "Blows the whistle" },
+    { answer: "MEDAL", clue: "Olympic prize" },
+    { answer: "GOLF", clue: "Played with clubs" }
+  ] },
+  { title: "Love", words: [
+    { answer: "ROMANCE", clue: "Love story" },
+    { answer: "ROSES", clue: "Classic Valentine flowers" },
+    { answer: "CHOCOLATE", clue: "Sweet gift in a box" },
+    { answer: "CUPID", clue: "Archer of love" },
+    { answer: "KISSES", clue: "Pecks" },
+    { answer: "SWEETHEART", clue: "Darling" },
+    { answer: "FOREVER", clue: "For all time" },
+    { answer: "DATE", clue: "Night out for two" },
+    { answer: "HEART", clue: "Symbol of love" },
+    { answer: "ADORE", clue: "Love dearly" }
+  ] },
+  { title: "Mixed Bag", words: [
+    { answer: "CALENDAR", clue: "It shows the months" },
+    { answer: "LIBRARY", clue: "Place to borrow books" },
+    { answer: "DOCTOR", clue: "They treat patients" },
+    { answer: "BICYCLE", clue: "Two-wheeler" },
+    { answer: "CLOCK", clue: "It tells the time" },
+    { answer: "SCHOOL", clue: "Place of lessons" },
+    { answer: "LETTER", clue: "Posted message" },
+    { answer: "OCEAN", clue: "Very large sea" },
+    { answer: "TICKET", clue: "You need it to board" },
+    { answer: "CAMERA", clue: "It takes photos" }
+  ] }
 ];
 
 (() => {
@@ -108,92 +230,12 @@ const crosswordWords = [
 
     const grid = document.getElementById('crossword-grid');
     const status = document.getElementById('crossword-status');
-    const words = buildLayout(crosswordWords);
+    const picker = document.getElementById('crossword-picker');
+    const typed = new Map(); // letters entered so far, kept per puzzle
     const cells = new Map();
+    let words = [];
     let direction = 'across';
     let current = null;
-
-    words.forEach(word => {
-        word.cells = [...word.answer].map((letter, i) => {
-            const row = word.row + STEP[word.dir][0] * i;
-            const col = word.col + STEP[word.dir][1] * i;
-            let cell = cells.get(key(row, col));
-            if (!cell) {
-                cell = { row, col, letter, words: {} };
-                cells.set(key(row, col), cell);
-            }
-            cell.words[word.dir] = word;
-            return cell;
-        });
-    });
-
-    const columns = Math.max(...[...cells.values()].map(c => c.col)) + 1;
-    grid.style.setProperty('--cols', columns);
-
-    cells.forEach(cell => {
-        const wrapper = document.createElement('div');
-        wrapper.className = 'cw-cell';
-        wrapper.style.gridRow = cell.row + 1;
-        wrapper.style.gridColumn = cell.col + 1;
-
-        const starts = words.find(w => w.row === cell.row && w.col === cell.col);
-        if (starts) {
-            const number = document.createElement('span');
-            number.className = 'cw-number';
-            number.textContent = starts.number;
-            wrapper.appendChild(number);
-        }
-
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.autocomplete = 'off';
-        input.autocapitalize = 'characters';
-        input.spellcheck = false;
-        input.setAttribute('aria-label', `Row ${cell.row + 1}, column ${cell.col + 1}`);
-        wrapper.appendChild(input);
-        grid.appendChild(wrapper);
-        cell.input = input;
-        cell.wrapper = wrapper;
-
-        input.addEventListener('focus', () => select(cell));
-        // A second click on the same square switches between across and down.
-        input.addEventListener('mousedown', () => {
-            if (document.activeElement === input && cell.words.across && cell.words.down) {
-                direction = direction === 'across' ? 'down' : 'across';
-                select(cell);
-            }
-        });
-        input.addEventListener('input', () => {
-            const typed = input.value.toUpperCase().replace(/[^A-Z]/g, '');
-            input.value = typed.slice(-1);
-            wrapper.classList.remove('wrong', 'right');
-            status.textContent = '';
-            if (input.value) {
-                move(1);
-                checkSolved();
-            }
-        });
-        input.addEventListener('keydown', e => {
-            const arrows = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
-            if (arrows[e.key]) {
-                e.preventDefault();
-                const [dr, dc] = arrows[e.key];
-                direction = dr ? 'down' : 'across';
-                const next = cells.get(key(cell.row + dr, cell.col + dc));
-                if (next) next.input.focus();
-                else select(cell);
-            } else if (e.key === 'Backspace' && !input.value) {
-                e.preventDefault();
-                const previous = move(-1);
-                if (previous) {
-                    previous.input.value = '';
-                    previous.wrapper.classList.remove('wrong', 'right');
-                }
-            } else if (/^[a-z]$/i.test(e.key) && input.value && !e.ctrlKey && !e.metaKey) {
-                input.select(); // typing over a filled square replaces it
-            }
-        });
-    });
 
     function select(cell) {
         current = cell;
@@ -212,21 +254,120 @@ const crosswordWords = [
         return next;
     }
 
-    words.forEach(word => {
-        const li = document.createElement('li');
-        const button = document.createElement('button');
-        button.className = 'cw-clue';
-        button.dataset.clue = `${word.number}-${word.dir}`;
-        button.textContent = `${word.number}. ${word.clue} (${word.answer.length})`;
-        button.addEventListener('click', () => {
-            direction = word.dir;
-            const target = word.cells.find(c => !c.input.value) || word.cells[0];
-            target.input.focus();
-            select(target);
+    function load(index) {
+        words = buildLayout(crosswordPuzzles[index].words);
+        const saved = typed.get(index) || new Map();
+        typed.set(index, saved);
+        cells.clear();
+        grid.innerHTML = '';
+        status.textContent = '';
+        document.getElementById('clues-across').innerHTML = '';
+        document.getElementById('clues-down').innerHTML = '';
+        direction = 'across';
+        current = null;
+
+        words.forEach(word => {
+            word.cells = [...word.answer].map((letter, i) => {
+                const row = word.row + STEP[word.dir][0] * i;
+                const col = word.col + STEP[word.dir][1] * i;
+                let cell = cells.get(key(row, col));
+                if (!cell) {
+                    cell = { row, col, letter, words: {} };
+                    cells.set(key(row, col), cell);
+                }
+                cell.words[word.dir] = word;
+                return cell;
+            });
         });
-        li.appendChild(button);
-        document.getElementById(`clues-${word.dir}`).appendChild(li);
-    });
+
+        const columns = Math.max(...[...cells.values()].map(c => c.col)) + 1;
+        grid.style.setProperty('--cols', columns);
+
+        cells.forEach(cell => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'cw-cell';
+            wrapper.style.gridRow = cell.row + 1;
+            wrapper.style.gridColumn = cell.col + 1;
+
+            const starts = words.find(w => w.row === cell.row && w.col === cell.col);
+            if (starts) {
+                const number = document.createElement('span');
+                number.className = 'cw-number';
+                number.textContent = starts.number;
+                wrapper.appendChild(number);
+            }
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.autocomplete = 'off';
+            input.autocapitalize = 'characters';
+            input.spellcheck = false;
+            input.setAttribute('aria-label', `Row ${cell.row + 1}, column ${cell.col + 1}`);
+            input.value = saved.get(key(cell.row, cell.col)) || '';
+            wrapper.appendChild(input);
+            grid.appendChild(wrapper);
+            cell.input = input;
+            cell.wrapper = wrapper;
+
+            input.addEventListener('focus', () => select(cell));
+            // A second click on the same square switches between across and down.
+            input.addEventListener('mousedown', () => {
+                if (document.activeElement === input && cell.words.across && cell.words.down) {
+                    direction = direction === 'across' ? 'down' : 'across';
+                    select(cell);
+                }
+            });
+            input.addEventListener('input', () => {
+                const letters = input.value.toUpperCase().replace(/[^A-Z]/g, '');
+                input.value = letters.slice(-1);
+                saved.set(key(cell.row, cell.col), input.value);
+                wrapper.classList.remove('wrong', 'right');
+                status.textContent = '';
+                if (input.value) {
+                    move(1);
+                    checkSolved();
+                }
+            });
+            input.addEventListener('keydown', e => {
+                const arrows = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+                if (arrows[e.key]) {
+                    e.preventDefault();
+                    const [dr, dc] = arrows[e.key];
+                    direction = dr ? 'down' : 'across';
+                    const next = cells.get(key(cell.row + dr, cell.col + dc));
+                    if (next) next.input.focus();
+                    else select(cell);
+                } else if (e.key === 'Backspace' && !input.value) {
+                    e.preventDefault();
+                    const previous = move(-1);
+                    if (previous) {
+                        previous.input.value = '';
+                        saved.delete(key(previous.row, previous.col));
+                        previous.wrapper.classList.remove('wrong', 'right');
+                    }
+                } else if (/^[a-z]$/i.test(e.key) && input.value && !e.ctrlKey && !e.metaKey) {
+                    input.select(); // typing over a filled square replaces it
+                }
+            });
+        });
+
+        words.forEach(word => {
+            const li = document.createElement('li');
+            const button = document.createElement('button');
+            button.className = 'cw-clue';
+            button.dataset.clue = `${word.number}-${word.dir}`;
+            button.textContent = `${word.number}. ${word.clue} (${word.answer.length})`;
+            button.addEventListener('click', () => {
+                direction = word.dir;
+                const target = word.cells.find(c => !c.input.value) || word.cells[0];
+                target.input.focus();
+                select(target);
+            });
+            li.appendChild(button);
+            document.getElementById(`clues-${word.dir}`).appendChild(li);
+        });
+        if ([...cells.values()].every(c => c.input.value)) checkSolved();
+    }
 
     function checkSolved() {
         const solved = [...cells.values()].every(c => c.input.value === c.letter);
@@ -247,6 +388,12 @@ const crosswordWords = [
             c.input.value = '';
             c.wrapper.classList.remove('right', 'wrong');
         });
+        typed.get(Number(picker.value)).clear();
         status.textContent = '';
     });
+
+    crosswordPuzzles.forEach((puzzle, i) => picker.add(new Option(puzzle.title, i)));
+    picker.addEventListener('change', () => load(Number(picker.value)));
+    picker.value = 0;
+    load(0);
 })();

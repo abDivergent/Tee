@@ -963,3 +963,19 @@ button.btn-maybe:hover::before {
 .cw-clue.active {
     background: rgba(255, 105, 180, 0.2);
 }
+
+.cw-picker {
+    display: block;
+    margin-bottom: 1.5rem;
+    color: var(--brown-dark);
+}
+
+.cw-picker select {
+    margin-left: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--brown-dark);
+    background: white;
+    border: 2px solid var(--brown);
+}
