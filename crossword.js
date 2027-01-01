@@ -331,7 +331,15 @@ const crosswordPuzzles = [
         if ([...cells.values()].every(c => c.input.value)) checkSolved();
     }
 
+    // The Special Puzzle stays sealed until 5 January (the visitor's own clock)
+    const unlockDate = new Date(2027, 0, 5);
+    const sealed = document.getElementById('sealed-file');
+    const layout = document.querySelector('.cw-layout');
+
     function load(index) {
+        const locked = !!crosswordPuzzles[index].invitation && new Date() < unlockDate;
+        sealed.hidden = !locked;
+        layout.hidden = locked;
         hideInvitation();
         showHints();
         words = buildLayout(crosswordPuzzles[index].words);
