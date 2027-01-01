@@ -6,26 +6,25 @@
     <title>Case File #0214</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
     <!-- Home Screen -->
     <div id="scene-home" class="scene active">
-        <div class="film-grain"></div>
         <div class="content-wrapper">
-            <p class="masthead-kicker">Special Edition</p>
-            <h1 class="masthead">The Daily Detective</h1>
-            <p class="masthead-rule">Mysteries &amp; Puzzles</p>
-            <h2 class="home-headline">Where to, Detective?</h2>
-            <div class="choices">
-                <button class="btn-choice" onclick="transitionToScene('scene-home', 'scene-opening')">
-                    <span class="choice-label">The Valentine Mystery</span>
-                    <span class="choice-desc">Case File #0214</span>
+            <h1 class="title">Where to, Detective?</h1>
+            <p class="narration">Two files are waiting on your desk. Open one.</p>
+            <div class="folders">
+                <button class="folder" onclick="transitionToScene('scene-home', 'scene-opening')">
+                    <span class="folder-tab">Case File #0214</span>
+                    <span class="folder-name">The Valentine Mystery</span>
+                    <span class="folder-desc">Follow the evidence to one last question</span>
                 </button>
-                <button class="btn-choice" onclick="transitionToScene('scene-home', 'scene-crossword')">
-                    <span class="choice-label">The Crossword</span>
-                    <span class="choice-desc">Crack the clues, one square at a time</span>
+                <button class="folder" onclick="transitionToScene('scene-home', 'scene-crossword')">
+                    <span class="folder-tab">Puzzle File</span>
+                    <span class="folder-name">The Crossword</span>
+                    <span class="folder-desc">Ten quick puzzles and one special one</span>
                 </button>
             </div>
         </div>
@@ -33,29 +32,31 @@
 
     <!-- Crossword -->
     <div id="scene-crossword" class="scene scene-scroll">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper crossword-wrapper">
             <h2 class="scene-title">The Crossword</h2>
             <label class="cw-picker">Puzzle
                 <select id="crossword-picker"></select>
             </label>
+            <div class="cw-layout">
+            <div class="cw-board">
             <div id="crossword-grid" class="cw-grid"></div>
             <p id="crossword-status" class="cw-status" role="status"></p>
             <div class="cw-actions">
                 <button id="crossword-check" class="btn-primary">Check</button>
-                <button id="crossword-clear" class="btn-primary">Clear</button>
+                <button id="crossword-clear" class="btn-primary btn-quiet">Clear</button>
+            </div>
             </div>
             <div class="cw-clues">
                 <div><h3>Across</h3><ul id="clues-across"></ul></div>
                 <div><h3>Down</h3><ul id="clues-down"></ul></div>
+            </div>
             </div>
         </div>
     </div>
 
     <!-- Opening Scene -->
     <div id="scene-opening" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper">
             <div class="case-file-stamp">CASE FILE #0214</div>
@@ -76,7 +77,6 @@
 
     <!-- Choice 1: The First Clue -->
     <div id="scene-choice1" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper">
             <h2 class="scene-title">The First Clue</h2>
@@ -105,7 +105,6 @@
 
     <!-- Choice 2: Gathering Evidence -->
     <div id="scene-choice2" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper">
             <h2 class="scene-title">Gathering Evidence</h2>
@@ -146,7 +145,6 @@
 
     <!-- Choice 3: The Revelation -->
     <div id="scene-choice3" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper">
             <h2 class="scene-title">The Revelation</h2>
@@ -175,7 +173,6 @@
 
     <!-- Final Scene: The Question -->
     <div id="scene-final" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper final-scene">
             <div class="hearts-animation">
@@ -195,7 +192,7 @@
                     <span class="choice-label">Yes, Detective ♥</span>
                 </button>
                 <button class="btn-maybe">
-                    <span class="choice-label" class="choice-label">I need more evidence...</span>
+                    <span class="choice-label">I need more evidence...</span>
                 </button>
             </div>
         </div>
@@ -209,7 +206,6 @@
 
     <!-- Success Scene -->
     <div id="scene-success" class="scene">
-        <div class="film-grain"></div>
         <button class="btn-home" onclick="goHome()">← Home</button>
         <div class="content-wrapper final-scene">
             <div class="hearts-burst">
@@ -251,7 +247,7 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
-    <script src="crossword.js"></script>
+    <script src="script.js?v=3"></script>
+    <script src="crossword.js?v=3"></script>
 </body>
 </html>

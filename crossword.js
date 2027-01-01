@@ -384,6 +384,7 @@ const crosswordPuzzles = [
 
     function checkSolved() {
         const solved = [...cells.values()].every(c => c.input.value === c.letter);
+        status.classList.toggle('done', solved);
         if (solved) status.textContent = 'Puzzle solved. Brilliant work, Detective ♥';
         return solved;
     }
