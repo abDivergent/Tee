@@ -1,18 +1,7 @@
 // Crosswords: edit these lists to change the puzzles (letters A-Z only).
 // Grids are laid out automatically; each word must share a letter with another.
 const crosswordPuzzles = [
-  { title: 'Our Story', words: [
-    { answer: 'VALENTINE', clue: 'Will you be my ___?' },
-    { answer: 'DETECTIVE', clue: '"Yes, ___ ♥"' },
-    { answer: 'LITCHI', clue: 'The fruit we both flexed' },
-    { answer: 'SCONES', clue: 'What got compiled' },
-    { answer: 'COFFEE', clue: '"Best ___ imo"' },
-    { answer: 'GOLDEN', clue: '___ Hour Grill' },
-    { answer: 'BUNNY', clue: 'Long ears, and it hides in Lead B 😊' },
-    { answer: 'EGGS', clue: 'The Speckled ___ incident' },
-    { answer: 'MEME', clue: 'Dololo ___ game' }
-  ] },
-  { title: "Animals", words: [
+  { title: 'Puzzle 1', words: [
     { answer: "ELEPHANT", clue: "Large animal with a trunk" },
     { answer: "GIRAFFE", clue: "Tallest land animal" },
     { answer: "PENGUIN", clue: "Bird that swims but cannot fly" },
@@ -24,7 +13,7 @@ const crosswordPuzzles = [
     { answer: "HIPPO", clue: "River heavyweight" },
     { answer: "EAGLE", clue: "Bird of prey" }
   ] },
-  { title: "Food", words: [
+  { title: 'Puzzle 2', words: [
     { answer: "PANCAKE", clue: "Flat breakfast treat" },
     { answer: "AVOCADO", clue: "Green fruit with a big pip" },
     { answer: "BILTONG", clue: "Dried meat snack" },
@@ -36,7 +25,7 @@ const crosswordPuzzles = [
     { answer: "SALAD", clue: "Bowl of greens" },
     { answer: "APPLE", clue: "Fruit that keeps the doctor away" }
   ] },
-  { title: "South Africa", words: [
+  { title: 'Puzzle 3', words: [
     { answer: "SPRINGBOK", clue: "National animal" },
     { answer: "PROTEA", clue: "National flower" },
     { answer: "PRETORIA", clue: "City of jacarandas" },
@@ -48,7 +37,7 @@ const crosswordPuzzles = [
     { answer: "UBUNTU", clue: "Shared humanity" },
     { answer: "SOWETO", clue: "Township south-west of Johannesburg" }
   ] },
-  { title: "Around the World", words: [
+  { title: 'Puzzle 4', words: [
     { answer: "AUSTRALIA", clue: "Home of the kangaroo" },
     { answer: "PARIS", clue: "City of the Eiffel Tower" },
     { answer: "EGYPT", clue: "Land of the pyramids" },
@@ -60,7 +49,7 @@ const crosswordPuzzles = [
     { answer: "SAHARA", clue: "Vast African desert" },
     { answer: "NILE", clue: "River through Cairo" }
   ] },
-  { title: "At Home", words: [
+  { title: 'Puzzle 5', words: [
     { answer: "KITCHEN", clue: "Room for cooking" },
     { answer: "BLANKET", clue: "Warm bed cover" },
     { answer: "MIRROR", clue: "It shows your reflection" },
@@ -72,7 +61,7 @@ const crosswordPuzzles = [
     { answer: "CHAIR", clue: "Seat for one" },
     { answer: "SOFA", clue: "Lounge seat" }
   ] },
-  { title: "Nature", words: [
+  { title: 'Puzzle 6', words: [
     { answer: "MOUNTAIN", clue: "Very high ground" },
     { answer: "RAINBOW", clue: "Arc of colours" },
     { answer: "THUNDER", clue: "It follows lightning" },
@@ -84,7 +73,7 @@ const crosswordPuzzles = [
     { answer: "VALLEY", clue: "Low land between hills" },
     { answer: "OCEAN", clue: "Very large sea" }
   ] },
-  { title: "Music and Film", words: [
+  { title: 'Puzzle 7', words: [
     { answer: "GUITAR", clue: "Six-stringed instrument" },
     { answer: "PIANO", clue: "It has black and white keys" },
     { answer: "DRUMMER", clue: "Keeps the band's beat" },
@@ -96,7 +85,7 @@ const crosswordPuzzles = [
     { answer: "OPERA", clue: "Sung drama" },
     { answer: "DANCE", clue: "Move to music" }
   ] },
-  { title: "Sport", words: [
+  { title: 'Puzzle 8', words: [
     { answer: "CRICKET", clue: "Game with wickets" },
     { answer: "RUGBY", clue: "Game with scrums" },
     { answer: "TENNIS", clue: "Played at Wimbledon" },
@@ -108,7 +97,7 @@ const crosswordPuzzles = [
     { answer: "MEDAL", clue: "Olympic prize" },
     { answer: "GOLF", clue: "Played with clubs" }
   ] },
-  { title: "Love", words: [
+  { title: 'Puzzle 9', words: [
     { answer: "ROMANCE", clue: "Love story" },
     { answer: "ROSES", clue: "Classic Valentine flowers" },
     { answer: "CHOCOLATE", clue: "Sweet gift in a box" },
@@ -120,7 +109,7 @@ const crosswordPuzzles = [
     { answer: "HEART", clue: "Symbol of love" },
     { answer: "ADORE", clue: "Love dearly" }
   ] },
-  { title: "Mixed Bag", words: [
+  { title: 'Puzzle 10', words: [
     { answer: "CALENDAR", clue: "It shows the months" },
     { answer: "LIBRARY", clue: "Place to borrow books" },
     { answer: "DOCTOR", clue: "They treat patients" },
@@ -131,6 +120,17 @@ const crosswordPuzzles = [
     { answer: "OCEAN", clue: "Very large sea" },
     { answer: "TICKET", clue: "You need it to board" },
     { answer: "CAMERA", clue: "It takes photos" }
+  ] },
+  { title: 'Special Puzzle', words: [
+    { answer: 'VALENTINE', clue: 'Will you be my ___?' },
+    { answer: 'DETECTIVE', clue: '"Yes, ___ ♥"' },
+    { answer: 'LITCHI', clue: 'The fruit we both flexed' },
+    { answer: 'SCONES', clue: 'What got compiled' },
+    { answer: 'COFFEE', clue: '"Best ___ imo"' },
+    { answer: 'GOLDEN', clue: '___ Hour Grill' },
+    { answer: 'BUNNY', clue: 'Long ears, and it hides in Lead B 😊' },
+    { answer: 'EGGS', clue: 'The Speckled ___ incident' },
+    { answer: 'MEME', clue: 'Dololo ___ game' }
   ] }
 ];
 
