@@ -512,6 +512,5 @@ button.btn-maybe.btn-yes:hover { background: var(--ink); }
 .envelope span { display: table; margin: 0 auto 0.75rem; color: var(--stamp); background: var(--paper); border: 3px double var(--stamp); padding: 0.1rem 0.8rem; transform: rotate(-4deg); }
 .invite-card { max-width: 22rem; margin: 0 auto 1.25rem; padding: 1.5rem 1.25rem; background: white; border: 6px double var(--stamp); animation: drop 0.5s ease-out; }
 .invite-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: var(--stamp); }
-.invite-ask { font-family: var(--font-hand); font-size: 1.8rem; color: var(--pen); }
-.invite-card dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; margin: 1rem 0 1.25rem; text-align: left; }
-.invite-card dt { font-family: var(--font-display); }
+.invite-message { margin: 1rem 0 1.25rem; font-size: 1.15rem; line-height: 1.9; }
+.invite-message b { font-family: var(--font-hand); font-size: 1.6rem; color: var(--pen); text-transform: uppercase; }

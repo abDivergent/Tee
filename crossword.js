@@ -122,15 +122,17 @@ const crosswordPuzzles = [
     { answer: "CAMERA", clue: "It takes photos" }
   ] },
   { title: 'Special Puzzle', invitation: true, words: [
-    { answer: "ANNIVERSARY", clue: "What we're celebrating" },
-    { answer: "SEVENTEEN", clue: "Save this day of the month" },
-    { answer: "JANUARY", clue: "The month to keep free" },
-    { answer: "SUNDAY", clue: "The day of the week you're mine" },
-    { answer: "FOUR", clue: "Be ready by ___ o'clock" },
-    { answer: "GOLDEN", clue: "___ Hour Grill, take two" },
-    { answer: "SMART", clue: "Dress code, first half" },
-    { answer: "CASUAL", clue: "Dress code, second half: don't overdo it" },
-    { answer: "DATE", clue: "What I'm asking you on" }
+    { answer: "ANNIVERSARY", clue: "Yearly celebration" },
+    { answer: "SEVENTEEN", clue: "Sixteen plus one" },
+    { answer: "JANUARY", clue: "First month of the year" },
+    { answer: "SUNDAY", clue: "Day before Monday" },
+    { answer: "FOUR", clue: "Number of sides on a square" },
+    { answer: "GOLDEN", clue: "Like the colour of honey" },
+    { answer: "HOUR", clue: "Sixty minutes" },
+    { answer: "GRILL", clue: "Cook over direct heat" },
+    { answer: "SMART", clue: "Clever" },
+    { answer: "CASUAL", clue: "Relaxed and informal" },
+    { answer: "DATE", clue: "Sweet fruit from a palm" }
   ] }
 ];
 
