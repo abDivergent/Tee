@@ -459,7 +459,7 @@ const crosswordPuzzles = [
                 const letters = input.value.toUpperCase().replace(/[^A-Z]/g, '');
                 input.value = letters.slice(-1);
                 saved.set(key(cell.row, cell.col), input.value);
-                        save();
+                save();
                 wrapper.classList.remove('wrong', 'right');
                 status.textContent = '';
                 if (input.value) {
